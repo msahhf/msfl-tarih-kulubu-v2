@@ -16,7 +16,22 @@
           }
         }
       }
+    },
+    "evren": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "EVREN",
+      "options": {
+        "baseURL": "https://evren-llmapi.ssyz.org.tr/v1",
+        "apiKey": "{env:EVREN_LLM_API_KEY}"
+      },
+      "models": {
+        "glm-5.3": { "name": "GLM 5.3" },
+        "deepseek-v4-flash": { "name": "DeepSeek V4 Flash" },
+        "qwen3.8-flash-next": { "name": "Qwen 3.8 Flash Next" },
+        "gemma-4-31b": { "name": "Gemma 4 31B" },
+        "auto": { "name": "EVREN Auto" }
+      }
     }
   },
-  "model": "lmstudio/qwen3-coder-30b-a3b-instruct"
+  "model": "model": "evren/glm-5.3"
 }

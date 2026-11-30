@@ -100,7 +100,10 @@ function IconButton({
   );
 }
 
-function ReaderLoading({ progress }: { progress: number | null }) {
+function ReaderLoading({
+  progress,
+  label,
+}: { progress: number | null; label: string }) {
   return (
     <div className="magazine-reader__state" role="status" aria-live="polite">
       <div className="magazine-loading-book" aria-hidden="true">
@@ -109,7 +112,7 @@ function ReaderLoading({ progress }: { progress: number | null }) {
       </div>
       <div className="space-y-2 text-center">
         <p className="font-display text-xl font-bold text-accent-foreground">
-          Dergi hazırlanıyor
+          {label} hazırlanıyor
         </p>
         <p className="text-sm text-accent-foreground/60">
           Sayfalar yüklendiğinde görüntüleyici açılacak.
@@ -207,7 +210,17 @@ function PageNoteOverlay({ page, notes, onSelect }: PageNoteOverlayProps) {
   );
 }
 
-export function MagazineReader({ issue }: { issue: MagazineIssue }) {
+export function MagazineReader({
+  issue,
+  label,
+  notesApi,
+}: {
+  issue: MagazineIssue;
+  /** Yükleniyor/hata metinlerindeki yayın etiketi (örn. "Dergi", "Bülten"). */
+  label?: string;
+  /** Okuyucu notları API uç noktası. Varsayılan dergi API'si. */
+  notesApi?: string;
+}) {
   const {
     status,
     progress,
@@ -233,7 +246,7 @@ export function MagazineReader({ issue }: { issue: MagazineIssue }) {
   const [cssFullscreen, setCssFullscreen] = useState(false);
 
   // Okuyucu notları
-  const { notes, submitNote } = useMagazineNotes(issue.slug);
+  const { notes, submitNote } = useMagazineNotes(issue.slug, notesApi ?? "/api/dergi/notlar");
   const [notesOpen, setNotesOpen] = useState(false);
   const [composer, setComposer] = useState<MagazineNoteComposerTarget | null>(
     null
@@ -277,6 +290,7 @@ export function MagazineReader({ issue }: { issue: MagazineIssue }) {
 
   const immersive = isFullscreen || cssFullscreen;
   const issueLabel = `Sayı ${issue.issueNumber}`;
+  const displayLabel = label ?? "Dergi";
 
   useEffect(() => {
     mountedRef.current = true;
@@ -444,7 +458,7 @@ export function MagazineReader({ issue }: { issue: MagazineIssue }) {
         }
       } catch (renderError) {
         if (!isCancelledRender(renderError)) {
-          console.error(`Dergi sayfası ${index + 1} oluşturulamadı:`, renderError);
+          console.error(`${displayLabel} sayfası ${index + 1} oluşturulamadı:`, renderError);
           markPageError(index);
         }
       } finally {
@@ -462,7 +476,7 @@ export function MagazineReader({ issue }: { issue: MagazineIssue }) {
         }
       }
     },
-    [flushGarbage, markPageError, paintPage, renderPage]
+    [displayLabel, flushGarbage, markPageError, paintPage, renderPage]
   );
 
   useEffect(() => {
@@ -764,14 +778,14 @@ export function MagazineReader({ issue }: { issue: MagazineIssue }) {
       page.className = "magazine-page";
       page.dataset.density = "soft";
       page.dataset.pageIndex = String(index);
-      page.setAttribute("aria-label", `Dergi sayfası ${index + 1}`);
+      page.setAttribute("aria-label", `${displayLabel} sayfası ${index + 1}`);
 
       const frame = document.createElement("div");
       frame.className = "magazine-page__frame";
 
       const image = document.createElement("img");
       image.className = "magazine-page__image";
-      image.alt = `Dergi sayfası ${index + 1}`;
+      image.alt = `${displayLabel} sayfası ${index + 1}`;
       image.draggable = false;
       image.decoding = "async";
 
@@ -920,7 +934,7 @@ export function MagazineReader({ issue }: { issue: MagazineIssue }) {
         syncWindow(resolvedPage);
       } catch (error) {
         if (destroyed) return;
-        console.error("Dergi görüntüleyicisi başlatılamadı:", error);
+        console.error(`${displayLabel} görüntüleyicisi başlatılamadı:`, error);
         setViewerError(
           "Görüntüleyici başlatılamadı. Sayfayı yenileyip tekrar deneyin."
         );
@@ -946,6 +960,7 @@ export function MagazineReader({ issue }: { issue: MagazineIssue }) {
     };
   }, [
     applySize,
+    displayLabel,
     flushGarbage,
     getBookSize,
     layoutMode,
@@ -1230,7 +1245,7 @@ export function MagazineReader({ issue }: { issue: MagazineIssue }) {
       }}
       className="magazine-reader"
       data-immersive={immersive ? "true" : "false"}
-      aria-label="Tarih Kulübü dijital dergi görüntüleyicisi"
+      aria-label={`Tarih Kulübü dijital ${displayLabel.toLowerCase()} görüntüleyicisi`}
     >
       <div className="magazine-reader__topbar">
         <div className="min-w-0">
@@ -1290,11 +1305,11 @@ export function MagazineReader({ issue }: { issue: MagazineIssue }) {
       <div ref={stageRef} className="magazine-reader__stage">
         <div className="magazine-reader__stage-glow" aria-hidden="true" />
 
-        {status === "loading" && <ReaderLoading progress={progress} />}
+        {status === "loading" && <ReaderLoading progress={progress} label={displayLabel} />}
 
         {status === "error" && (
           <ReaderError
-            title="Dergi yüklenemedi"
+            title={`${displayLabel} yüklenemedi`}
             message={error}
             onRetry={handleRetry}
           />
@@ -1352,7 +1367,7 @@ export function MagazineReader({ issue }: { issue: MagazineIssue }) {
       <div
         className="magazine-reader__controls"
         role="toolbar"
-        aria-label="Dergi gezinme ve görüntüleme kontrolleri"
+        aria-label={`${displayLabel} gezinme ve görüntüleme kontrolleri`}
       >
         <div className="flex items-center gap-1.5">
           <IconButton

@@ -50,6 +50,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/bulten" className="hover:text-accent transition-colors">
+                  Bülten
+                </Link>
+              </li>
+              <li>
                 <Link href="/etkinlikler" className="hover:text-accent transition-colors">
                   Etkinlikler
                 </Link>

@@ -41,12 +41,11 @@ function sortNotes(notes: PublicMagazineNote[]) {
 }
 
 /**
- * Dergi okuyucu notları — istemci tarafı.
+ * Ortak okuyucu notları hook'u — hem dergi hem bülten kullanır.
  *
- * Notlar sayfa yüklendiğinde tek istekle alınır; yeni not eklendiğinde
- * liste yeniden çekilmeden yerel olarak güncellenir.
+ * Fark: API uç noktası ve sayaç parametresi dışında davranış birebir aynı.
  */
-export function useMagazineNotes(issueSlug: string) {
+export function useMagazineNotes(issueSlug: string, notesApi: string = "/api/dergi/notlar") {
   const [state, setState] = useState<NotesState>({
     slug: issueSlug,
     notes: [],
@@ -65,7 +64,7 @@ export function useMagazineNotes(issueSlug: string) {
   useEffect(() => {
     let cancelled = false;
 
-    fetch(`/api/dergi/notlar?issue=${encodeURIComponent(issueSlug)}`, {
+    fetch(`${notesApi}?issue=${encodeURIComponent(issueSlug)}`, {
       headers: { accept: "application/json" },
     })
       .then(async (response) => {
@@ -97,7 +96,7 @@ export function useMagazineNotes(issueSlug: string) {
     return () => {
       cancelled = true;
     };
-  }, [issueSlug]);
+  }, [issueSlug, notesApi]);
 
   // Sayı değiştiğinde önceki sayının notları gösterilmez.
   const current = state.slug === issueSlug ? state : null;
@@ -105,7 +104,7 @@ export function useMagazineNotes(issueSlug: string) {
   const submitNote = useCallback(
     async (input: SubmitNoteInput): Promise<SubmitNoteResult> => {
       try {
-        const response = await fetch("/api/dergi/notlar", {
+        const response = await fetch(notesApi, {
           method: "POST",
           headers: {
             "content-type": "application/json",
@@ -145,7 +144,7 @@ export function useMagazineNotes(issueSlug: string) {
         };
       }
     },
-    [issueSlug]
+    [issueSlug, notesApi]
   );
 
   return {

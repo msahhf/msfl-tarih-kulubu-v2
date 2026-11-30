@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { href: "/hakkinda", label: "Hakkında" },
   { href: "/blog", label: "Blog" },
   { href: "/dergi", label: "Dergi" },
+  { href: "/bulten", label: "Bülten" },
   { href: "/etkinlikler", label: "Etkinlikler" },
   { href: "/tarihte-bugun", label: "Tarihte Bugün" },
   { href: "/yardim-destek", label: "Yardım & Destek" },
