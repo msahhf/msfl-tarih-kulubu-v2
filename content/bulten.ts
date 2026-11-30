@@ -28,7 +28,8 @@ export const newsletterIssues: NewsletterIssue[] = [
     title: "Mavera",
     issueNumber: "1",
     period: "1 Aralık 2026",
-    description: "Görülen âlemin ötesi.",
+    description:
+      "Görülen âlemin ötesi. Bu sayıda Shenzhen'deki üçlü zirveyi 1945 Yalta'sıyla kıyaslıyor, buhar motorlarının iki bin yıllık yolculuğunda Sanayi Devrimi'nin gizli mimarlarını arıyor, 1962 Küba Füze Krizi'nde kıyametin 90 millik eşiğine bakıyor ve 167 yıllık bir sırrı çözen Türk matematikçi Levent Alpöge'yi portreliyoruz.",
     pdfUrl: "/bulten/mavera-1.pdf",
     publishedAt: "2026-12-01",
   },
