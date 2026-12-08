@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { PageFlip, PageFlipOrientation } from "page-flip";
@@ -360,7 +359,7 @@ export function MagazineReader({
       const token = (paintTokenRef.current.get(index) || 0) + 1;
       paintTokenRef.current.set(index, token);
 
-      const preloader = new window.Image();
+      const preloader = new Image();
       preloader.decoding = "async";
       preloader.onload = () => {
         if (paintTokenRef.current.get(index) !== token || !image.isConnected) {
@@ -1250,20 +1249,6 @@ export function MagazineReader({
     >
       <div className="magazine-reader__topbar">
         <div className="min-w-0">
-          {/* Mobilde tuğra ve "Hey Gaziler" alıntısı */}
-          <div className="flex flex-col items-start gap-1.5 sm:hidden" aria-hidden="true">
-            <Image
-              src="/img/tugra.webp"
-              alt=""
-              width={180}
-              height={101}
-              className="h-auto w-24 opacity-90"
-              priority
-            />
-            <p className="serif-quote text-[0.75rem] text-gold/90 leading-tight">
-              &ldquo;Hey Gaziler! Yürümek gerek, niçin duralım?&rdquo;
-            </p>
-          </div>
           <p className="magazine-reader__eyebrow">
             Dijital yayın · {issue.period} · {issueLabel}
           </p>
