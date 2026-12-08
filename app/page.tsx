@@ -5,6 +5,7 @@ import { postRepository, tarihteBugunRepository } from "@/lib/db/repositories";
 import { getSession } from "@/lib/auth/session";
 import { Container } from "@/components/ui/Container";
 import { PostCard } from "@/components/blog/PostCard";
+import { LatestNewsletterStrip } from "@/components/bulten/LatestNewsletterStrip";
 import type { Post } from "@/types";
 
 export const dynamic = "force-dynamic";
@@ -129,6 +130,9 @@ export default async function HomePage() {
           </div>
         </div>
       </Band>
+
+      {/* 1b) SON BÜLTEN — haftalık Mavera sayısı */}
+      <LatestNewsletterStrip />
 
       {/* 2) TARİHİN SATIR ARALARI — öne çıkan yazılar */}
       <Band
