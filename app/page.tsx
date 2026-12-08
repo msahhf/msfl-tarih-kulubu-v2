@@ -89,7 +89,8 @@ export default async function HomePage() {
                 className="h-auto w-44 sm:w-52"
               />
             </blockquote>
-            <p className="serif-quote text-xl sm:text-2xl">
+            {/* Masaüstünde: "Hey Gaziler" alıntısı solda */}
+            <p className="hidden lg:block serif-quote text-xl sm:text-2xl">
               &ldquo;Hey Gaziler! Yürümek gerek, niçin duralım?&rdquo;
             </p>
           </div>
@@ -108,19 +109,38 @@ export default async function HomePage() {
           </div>
 
           <div className="flex flex-col items-start gap-6 lg:col-span-5">
+            {/* Mobilde: tuğra + "Hey Gaziler" alıntısı yukarıda */}
+            <div className="w-full flex flex-col items-center gap-3 lg:hidden" aria-hidden="true">
+              <Image
+                src="/img/tugra.webp"
+                alt=""
+                width={180}
+                height={101}
+                className="h-auto w-40 opacity-90"
+              />
+              <p className="serif-quote text-lg text-gold/90 leading-tight text-center">
+                &ldquo;Hey Gaziler! Yürümek gerek, niçin duralım?&rdquo;
+              </p>
+            </div>
+
             <p className="paper-panel p-6 text-base leading-relaxed text-foreground/90">
               Tarihi yalnızca okumakla kalmıyor, onu yaşatıyoruz. Mustafa Saffet
               Fen Lisesi Tarih Kulübü olarak geçmişin izlerini araştırıyor,
               tarihin ışığında geleceğe yürüyoruz.
             </p>
-            <Image
-              src="/img/tugra.webp"
-              alt=""
-              aria-hidden="true"
-              width={180}
-              height={101}
-              className="h-auto w-40 self-end opacity-90"
-            />
+
+            {/* Masaüstünde: tuğra sağ altta */}
+            <div className="hidden lg:block w-full flex justify-end">
+              <Image
+                src="/img/tugra.webp"
+                alt=""
+                aria-hidden="true"
+                width={180}
+                height={101}
+                className="h-auto w-40 opacity-90"
+              />
+            </div>
+
             <Link
               href="/hakkinda"
               className="px-6 py-3 bg-accent text-accent-foreground font-medium border border-accent rounded-sm hover:bg-accent-strong hover:border-accent-strong transition-colors"
