@@ -22,3 +22,11 @@
     # algılayamıyor ve 88 MB'lik dosyanın TAMAMINI indiriyordu. Bu içerik türü
     # sıkıştırma listesinde olmadığından kısmi indirme yeniden çalışır.
     Content-Type = "application/octet-stream"
+
+# Haftalık bülten PDF'leri de dergiyle aynı kısmi indirme davranışını kullanır.
+[[headers]]
+  for = "/bulten/*.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Accept-Ranges = "bytes"
+    Content-Type = "application/octet-stream"
