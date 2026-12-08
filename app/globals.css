@@ -283,9 +283,13 @@
   /* Kapak tek sayfa: sağ yuvaya düşen kapağı görsel olarak ortala.
      Dönüşüm kitap sarmalayıcısına uygulanır; PageFlip'in kendi
      `transform: translateZ(0)` kuralı katmansız olduğu için .stf__parent
-     üzerindeki bir dönüşüm ezilirdi. */
-  .magazine-reader__book[data-cover="true"] {
-    transform: translateX(-25%);
+     üzerindeki bir dönüşüm ezilirdi.
+     Sadece masaüstü/landscape modunda geçerli; mobilde (portrait) kapağın
+     merkezi olması için 0 offset. */
+  @media (min-width: 820px) {
+    .magazine-reader__book[data-cover="true"] {
+      transform: translateX(-25%);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
