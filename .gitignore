@@ -13,3 +13,6 @@ public/pdf/
 
 # Local Netlify folder
 .netlify
+
+# Yerel araç/proje kimliği
+.freebuff/
