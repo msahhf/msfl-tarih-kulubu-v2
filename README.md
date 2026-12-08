@@ -111,6 +111,26 @@ public/img/         # Logo, bölüm arka planları ve varsayılan görseller
 content/            # Statik kulüp/editoryal içerik
 ```
 
+## Dijital Yayınlar (Dergi ve Bülten)
+
+Yayınlar veritabanına değil, `content/` altındaki tipli kayıtlara dayanır;
+PDF'ler `public/` içinden statik olarak servis edilir.
+
+- **Dergi — `content/magazine.ts`:** `Tarih-i Kadim` sayıları. Yeni sayı için
+  PDF'i `public/dergi/` altına koyup `magazineIssues` listesine kayıt ekleyin.
+- **Bülten — `content/bulten.ts`:** haftalık `Mavera` sayıları. Yeni sayı için:
+  1. PDF'i `public/bulten/<slug>.pdf` olarak ekleyin. Büyük dosyaları
+     `qpdf --linearize` ile doğrusallaştırın; okuyucu aralık istekleriyle
+     yalnızca görünen sayfaları indirir.
+  2. İlk sayfayı kapak görseli olarak dışa aktarıp `public/bulten/` altına
+     koyun (ör. `mavera-3-kapak.webp`).
+  3. `newsletterIssues` listesine sayı kaydını ekleyin (`description`,
+     `highlights`, `publishedAt`).
+
+Liste `publishedAt` alanına göre otomatik sıralanır. `/bulten` her zaman en
+yeni sayıyı açar; önceki sayılar arşivde ve sayı altı gezinmede kalır. Yeni
+sayı için ek bir kod değişikliği gerekmez.
+
 ## Dağıtım
 
 Proje Vercel üzerinde çalışacak şekilde tasarlanmıştır. Repoyu Vercel'e
