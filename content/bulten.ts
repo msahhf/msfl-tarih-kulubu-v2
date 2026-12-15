@@ -41,6 +41,39 @@ export type NewsletterIssue = {
  */
 export const newsletterIssues: NewsletterIssue[] = [
   {
+    slug: "mavera-3",
+    title: "Mavera",
+    issueNumber: "3",
+    period: "15 Aralık 2026",
+    description:
+      "Rusya ile NATO arasında olası bir savaşın tetikleyeceği nükleer gölgeden kopan tedarik zincirlerine; Brugge'ün taş sokaklarında doğup dünyanın ekonomik kalbine dönüşen borsaların yüzyıllara yayılan hikâyesinden, kapalı bir Yahudi gettosundan Avrupa'nın zirvesine yükselen Rothschild hanedanına ve ardında eşsiz bir entelektüel miras bırakan İlber Ortaylı'ya: üçüncü sayıda çatışmanın, sermayenin ve hafızanın izini sürüyoruz.",
+    highlights: [
+      {
+        section: "Panoramik",
+        title: "Olası Bir Savaş: NATO – Rusya",
+        author: "Kerem Ünsal",
+      },
+      {
+        section: "Çarklar Algoritmalar",
+        title: "Finansın Can Damarı: Borsalar Nasıl Kuruldu?",
+        author: "Selim Bayraktaroğlu",
+      },
+      {
+        section: "Kırılma Noktası",
+        title: "Kapalı Bir Yahudi Gettosundan Avrupa'nın Zirvesine: Rothschildler",
+        author: "Muhammed İbrahim Aksakal",
+      },
+      {
+        section: "Portre",
+        title: "Türklüğün Tarih Yıldızı: İlber Ortaylı",
+        author: "Eren Can",
+      },
+    ],
+    pdfUrl: "/bulten/mavera-3.pdf",
+    coverImage: "/bulten/mavera-3-kapak.webp",
+    publishedAt: "2026-12-15",
+  },
+  {
     slug: "mavera-2",
     title: "Mavera",
     issueNumber: "2",
