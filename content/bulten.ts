@@ -41,6 +41,42 @@ export type NewsletterIssue = {
  */
 export const newsletterIssues: NewsletterIssue[] = [
   {
+    slug: "mavera-4",
+    title: "Mavera",
+    issueNumber: "4",
+    period: "22 Aralık 2026",
+    description:
+      "Doral'da toplanan 21. G20 Liderler Zirvesi'nin perde arkasından gökyüzünün yeni ağır sikletleri KAAN, F-35, J-20 ve Su-57'nin karşılaştırmasına; 1789 Fransız Meclisi'nin oturma düzeninden doğup iki buçuk asırdır siyaseti şekillendiren sağ ve sol kavramlarından yapay zekâ çağının mimarı Jensen Huang'a: dördüncü sayıda diplomasinin, gücün ve geleceğin izini sürüyoruz.",
+    highlights: [
+      {
+        section: "Panoramik",
+        title:
+          "Doral'da Çatlakların Gölgesinde Küresel Diplomasi: 21. G20 Liderler Zirvesi",
+        author: "Selim Bayraktaroğlu",
+      },
+      {
+        section: "Çarklar Algoritmalar",
+        title:
+          "Gökyüzünün Yeni Ağır Sikletleri: KAAN, F-35, J-20 ve Su-57",
+        author: "Mehmet Yiğithan Aydın",
+      },
+      {
+        section: "Kırılma Noktası",
+        title:
+          "İki Buçuk Asırdır Dünya Siyasetini Etkileyen İki Kavram: Sağ ve Sol",
+        author: "Reşad Mahir Akçin",
+      },
+      {
+        section: "Portre",
+        title: "Yapay Zekâ Çağının Mimarı: Jensen Huang",
+        author: "İzzet Furkan Sucuoğlu",
+      },
+    ],
+    pdfUrl: "/bulten/mavera-4.pdf",
+    coverImage: "/bulten/mavera-4-kapak.webp",
+    publishedAt: "2026-12-22",
+  },
+  {
     slug: "mavera-3",
     title: "Mavera",
     issueNumber: "3",
