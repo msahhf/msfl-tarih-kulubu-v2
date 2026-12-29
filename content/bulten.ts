@@ -41,6 +41,43 @@ export type NewsletterIssue = {
  */
 export const newsletterIssues: NewsletterIssue[] = [
   {
+    slug: "mavera-5",
+    title: "Mavera",
+    issueNumber: "5",
+    period: "29 Aralık 2026",
+    description:
+      "1961'den bu yana ABD'nin Küba'ya yönelik ilk doğrudan saldırısından insanlık tarihini değiştiren barutun serüvenine; sınıfsız bir düşten 20. yüzyıl haritalarına uzanan komünizmin hikâyesinden Doğu Türkistan'ın isimsiz kahramanlarına: beşinci sayıda çatışmanın, dönüşümün ve hafızanın izini sürüyoruz.",
+    highlights: [
+      {
+        section: "Panoramik",
+        title:
+          "Küba Kıyılarında Yeni Fırtına: 1961'den Bu Yana İlk Doğrudan ABD Saldırısı, Stratejik Hesaplar ve Karayipler'de Tırmanan Kriz",
+        author: "Selim Bayraktaroğlu",
+      },
+      {
+        section: "Çarklar Algoritmalar",
+        title:
+          "İnsanlık Tarihinin Kanlı Kalemi: Çin'in Simya Metinlerinden Dumansız Baruta, Savaşın Seyrini Değiştiren Barutun Tarihi",
+        author: "Reşad Mahir Akçin",
+      },
+      {
+        section: "Kırılma Noktası",
+        title:
+          "Sınıfsız Bir Düşten 20. Yüzyıl Haritalarına: Tarım Devrimi'nden Soğuk Savaş'a Komünizmin Tarihi",
+        author: "Mehmet Yiğithan Aydın",
+      },
+      {
+        section: "Portre",
+        title:
+          "Bir Kişinin Değil, Bir Halkın Portresi: Doğu Türkistan'da Gündelik Acı, Kimlik Mücadelesi ve İsimsiz Kahramanlar",
+        author: "İzzet Furkan Sucuoğlu",
+      },
+    ],
+    pdfUrl: "/bulten/mavera-5.pdf",
+    coverImage: "/bulten/mavera-5-kapak.webp",
+    publishedAt: "2026-12-29",
+  },
+  {
     slug: "mavera-4",
     title: "Mavera",
     issueNumber: "4",
